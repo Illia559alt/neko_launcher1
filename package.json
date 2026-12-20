@@ -1,0 +1,45 @@
+{
+  "name": "neko-launcher",
+  "productName": "Neko Launcher",
+  "version": "1.0.4",
+  "description": "Cozy Minecraft launcher with Java auto-detection, Fabric and Forge support",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/selftest.js",
+    "dist": "electron-builder --win portable",
+    "pack": "electron-builder --win dir",
+    "postinstall": "node node_modules/electron/install.js",
+    "build:installer": "node scripts/build-installer.js"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.18"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "license": "MIT",
+  "build": {
+    "appId": "com.neko.launcher",
+    "productName": "Neko Launcher",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "signAndEditExecutable": false,
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "Neko-Launcher-${version}-portable.exe"
+    }
+  }
+}
