@@ -1,0 +1,23 @@
+name: Build Neko Launcher Setup.exe
+
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Unzip project
+        shell: pwsh
+        run: Expand-Archive -Path neko-launcher-with-installer.zip -DestinationPath unpacked
+      - name: Build installer
+        working-directory: unpacked/neko-launcher
+        run: npm run build:installer
+      - name: Upload Setup.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: Neko-Launcher-Setup
+          path: unpacked/neko-launcher/Neko Launcher Setup.exe
